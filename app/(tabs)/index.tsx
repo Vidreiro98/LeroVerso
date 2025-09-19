@@ -1,6 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router'; // ← import do router
-import React from 'react';
+import { Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRouter } from "expo-router";
+import React, { useEffect, useState } from "react";
 import {
   Image,
   SafeAreaView,
@@ -9,16 +10,47 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
+} from "react-native";
 
 export default function HomeScreen() {
-  const router = useRouter(); // ← cria o router
+  const router = useRouter();
+
+  const [playerName, setPlayerName] = useState("Jogador");
+  const [lastScore, setLastScore] = useState<{ correct: number; wrong: number; total: number } | null>(null);
+  const [hasProgress, setHasProgress] = useState(false);
+
+  useEffect(() => {
+    const loadData = async () => {
+      // 🔹 Carrega nome do jogador
+      const savedName = await AsyncStorage.getItem("username");
+      if (savedName) setPlayerName(savedName);
+
+      // 🔹 Carrega último score
+      const savedScore = await AsyncStorage.getItem("lastScore");
+      if (savedScore) {
+        setLastScore(JSON.parse(savedScore));
+        setHasProgress(true);
+      }
+    };
+
+    loadData();
+  }, []);
+
+  const handleStartOrContinue = () => {
+    if (hasProgress) {
+      // 🔹 Continua de onde parou (podes guardar índice da última pergunta no AsyncStorage no quiz)
+      router.push("/categorias/quiz"); 
+    } else {
+      // 🔹 Começa do início
+      router.push("/categorias"); 
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#ffffff" />
-      
-      {/* Background with azulejo tiles */}
+
+      {/* Background com azulejos */}
       <View style={styles.backgroundContainer}>
         <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topLeft]} resizeMode="cover"/>
         <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topCenter]} resizeMode="cover"/>
@@ -37,46 +69,44 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* Main Content */}
+      {/* Conteúdo principal */}
       <View style={styles.mainContent}>
-        {/* Logo and App Name */}
+        {/* Logo e Nome App */}
         <View style={styles.logoContainer}>
-          <Image source={require('../../assets/images/logo.png')} style={styles.logoIcon} resizeMode="contain"/>
+          <Image source={require("../../assets/images/logo.png")} style={styles.logoIcon} resizeMode="contain" />
           <Text style={styles.appTitle}>LerVerso</Text>
         </View>
 
-        {/* Continue Button */}
-        <TouchableOpacity
-          style={styles.continueButton}
-          onPress={() => router.push('/categorias')} // ← Navega para categorias
-        >
-          <Text style={styles.continueButtonText}>COMEÇAR</Text>
+        {/* Botão Começar / Continuar */}
+        <TouchableOpacity style={styles.continueButton} onPress={handleStartOrContinue}>
+          <Text style={styles.continueButtonText}>{hasProgress ? "CONTINUAR" : "COMEÇAR"}</Text>
         </TouchableOpacity>
 
-        {/* Stats Container */}
-        <View style={styles.statsSection}>
-          <View style={styles.statsContainer}>
-            <View style={styles.statItem}>
-              <Ionicons name="checkmark-circle" size={18} color="#4CAF50" />
-              <Text style={styles.statLabel}>Acertadas: </Text>
-              <Text style={styles.statValueCorrect}>15</Text>
-            </View>
-            <View style={styles.statItem}>
-              <Ionicons name="close-circle" size={18} color="#F44336" />
-              <Text style={styles.statLabel}>Erradas: </Text>
-              <Text style={styles.statValueWrong}>3</Text>
+        {/* Nome do jogador abaixo do botão */}
+        <Text style={styles.playerName}>👤 {playerName}</Text>
+
+        {/* Estatísticas apenas se houver progresso */}
+        {lastScore && (
+          <View style={styles.statsSection}>
+            <View style={styles.statsContainer}>
+              <View style={styles.statItem}>
+                <Ionicons name="checkmark-circle" size={18} color="#4CAF50" />
+                <Text style={styles.statLabel}>Acertadas: </Text>
+                <Text style={styles.statValueCorrect}>{lastScore.correct}</Text>
+              </View>
+              <View style={styles.statItem}>
+                <Ionicons name="close-circle" size={18} color="#F44336" />
+                <Text style={styles.statLabel}>Erradas: </Text>
+                <Text style={styles.statValueWrong}>{lastScore.wrong}</Text>
+              </View>
             </View>
           </View>
-
-          <TouchableOpacity style={styles.resetButton}>
-            <Ionicons name="refresh" size={18} color="#64B5F6" />
-            <Text style={styles.resetButtonText}>Resetar Português</Text>
-          </TouchableOpacity>
-        </View>
+        )}
       </View>
     </SafeAreaView>
   );
 }
+
 
 
 const styles = StyleSheet.create({
@@ -152,6 +182,11 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     height: 60,
     zIndex: 1,
+  },
+  playerName: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#1565C0",
   },
   headerLeft: {
     width: 40,

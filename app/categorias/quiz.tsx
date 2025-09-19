@@ -2,15 +2,15 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    Image,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Alert,
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { Category, Content, dbService } from '../../services/database';
 
@@ -55,11 +55,29 @@ export default function Quiz() {
     }
   };
 
+  // Como correct é sempre número segundo o que disseste,
+  // esta função só garante que, se for passado por engano em outro formato,
+  // ainda assim converte corretamente para number.
+  const parseCorrectIndex = (correct: any): number => {
+    if (correct == null) return -1;
+    if (typeof correct === 'number') return correct;
+    if (typeof correct === 'string') {
+      const digits = correct.match(/\d+/);
+      if (digits) return parseInt(digits[0], 10);
+      const num = Number(correct);
+      if (!Number.isNaN(num)) return num;
+    }
+    return -1;
+  };
+
   const handleOptionPress = (optionNumber: number) => {
     if (selectedOption !== null) return; // Já respondeu
     
     setSelectedOption(optionNumber);
-    setIsCorrect(optionNumber === currentQuestion?.correct);
+
+    const correctIndex = parseCorrectIndex((currentQuestion as any)?.correct);
+    const correctNow = correctIndex !== -1 && optionNumber === correctIndex;
+    setIsCorrect(correctNow);
     setShowResult(true);
   };
 
@@ -69,29 +87,50 @@ export default function Quiz() {
     await loadQuestionAndCategory();
   };
 
+  // Converte /n/ (ou \n) para nova linha e prioriza chaves op1/op2/op3.
   const getOptionText = (optionNumber: number): string => {
     if (!currentQuestion) return '';
     
-    switch(optionNumber) {
-      case 1: return currentQuestion.option1 || `Opção 1`;
-      case 2: return currentQuestion.option2 || `Opção 2`;
-      case 3: return currentQuestion.option3 || `Opção 3`;
-      default: return '';
+    const data = currentQuestion as any;
+    const candidates = [
+      `op${optionNumber}`,
+      `option${optionNumber}`,
+      `option_${optionNumber}`,
+      `op_${optionNumber}`,
+    ];
+
+    for (const key of candidates) {
+      const val = data[key];
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        // substitui as quebras escritas como "/n/" ou "\n" por newline real
+        return String(val).replace(/\/n\/|\\n/g, '\n');
+      }
     }
+
+    return `Opção ${optionNumber}`;
   };
 
+  // Aplica estilo baseado na resposta seleccionada / correcta
   const getOptionStyle = (optionNumber: number) => {
     if (selectedOption === null) {
       return styles.opcaoButton;
     }
     
-    if (optionNumber === currentQuestion?.correct) {
+    const correctIndex = parseCorrectIndex((currentQuestion as any)?.correct);
+
+    if (optionNumber === correctIndex) {
       return [styles.opcaoButton, styles.opcaoCorreta];
     } else if (optionNumber === selectedOption && !isCorrect) {
       return [styles.opcaoButton, styles.opcaoIncorreta];
     } else {
       return [styles.opcaoButton, styles.opcaoDesabilitada];
     }
+  };
+
+  // util: formata qualquer texto vindo do firestore para aceitar /n/ como quebra
+  const formatTextForRendering = (raw?: string) => {
+    if (!raw) return '';
+    return String(raw).replace(/\/n\/|\\n/g, '\n');
   };
 
   if (loading) {
@@ -153,9 +192,11 @@ export default function Quiz() {
         </View>
 
         <View style={styles.balao}>
-          <Text style={styles.pergunta}>{currentQuestion.main}</Text>
+          <Text style={styles.pergunta}>
+            {formatTextForRendering((currentQuestion as any).main)}
+          </Text>
           {currentQuestion.autor && (
-            <Text style={styles.autor}>- {currentQuestion.autor}</Text>
+            <Text style={styles.autor}>- {formatTextForRendering((currentQuestion as any).autor)}</Text>
           )}
         </View>
 
@@ -203,7 +244,7 @@ export default function Quiz() {
               </Text>
               
               <Text style={styles.descriptionText}>
-                {currentQuestion.description}
+                {formatTextForRendering((currentQuestion as any).description)}
               </Text>
               
               <TouchableOpacity 
@@ -220,6 +261,7 @@ export default function Quiz() {
   );
 }
 
+// ... estilos mantidos exatamente como tinhas
 const styles = StyleSheet.create({
   container: {
     padding: 20,

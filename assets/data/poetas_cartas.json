@@ -1,0 +1,67 @@
+[
+  {
+    "id": "agostinho_001",
+    "poema": "não sei quem manda na vida\n\tmas quem for eu me entrego\n\te o que queira me decida\n\nNunca percorri estrada\n\tque não fosse a de egoismo\n\tbem andada\n\te com cinismo\n\tmas cheguei agora ao fim\n\tnão amo os outros por eles\n\tmas por mim\n\nse perdi ou ganhei no que se vê\n\tnão irei dizer eu mas quem me lê",
+    "opcoes": [
+      "O poema reflete a consciência da autonomia individual diante do determinismo existencial, e a reflexão ética sobre a motivação do agir, centrando-se na própria subjetividade.",
+      "O poema expressa a inevitabilidade do egoísmo humano como motor de relações sociais, propondo uma crítica sistemática à moralidade altruísta.",
+      "O poema propõe uma perspectiva metafísica da reciprocidade afetiva, onde o amor pelos outros é a medida da própria legitimidade moral."
+    ],
+    "respostaCorreta": 0,
+    "autor": "Agostinho da Silva",
+    "ano": null,
+    "respostaDescricao": "A interpretação correta é que o poema expressa a entrega pessoal ao curso da vida, refletindo sobre a autonomia e responsabilidade individual, com atenção à própria subjetividade."
+  },
+  {
+    "id": "agostinho_002",
+    "poema": "Meu amor que te foste sem te ver\n\tDeixa-me a dor que me é tua\n\tE a saudade que me é tua\n\tE o silêncio que me é teu",
+    "opcoes": [
+      "O poema reflete a efemeridade do amor e a dor do abandono, explorando a ausência como presença.",
+      "O poema aborda a busca incessante por um amor idealizado, que nunca se concretiza.",
+      "O poema questiona a existência do amor, sugerindo que a dor é uma invenção da mente humana."
+    ],
+    "respostaCorreta": 0,
+    "autor": "Agostinho da Silva",
+    "ano": null,
+    "respostaDescricao": "A interpretação correta é que o poema explora a ausência do amado como forma de presença afetiva, valorizando a experiência subjetiva do amor."
+  },
+  {
+    "id": "fernando_001",
+    "poema": "O poeta é um fingidor\n\tFinge tão completamente\n\tQue chega a fingir que é dor\n\tA dor que deveras sente",
+    "opcoes": [
+      "O poema discute a arte da poesia como uma forma de dissimulação da dor real.",
+      "O poema aborda a incapacidade do poeta em expressar suas emoções de forma autêntica.",
+      "O poema sugere que a dor é uma construção social e não uma experiência individual."
+    ],
+    "respostaCorreta": 0,
+    "autor": "Fernando Pessoa",
+    "ano": null,
+    "respostaDescricao": "A interpretação correta é que o poeta cria ilusões artísticas mesmo sobre suas próprias dores, mostrando a complexidade da subjetividade."
+  },
+  {
+    "id": "miguel_001",
+    "poema": "Tu és o meu amor, a minha terra\n\tO meu chão, o meu céu, o meu mar\nSem ti, sou nada, sou nada\n\tSó um ser perdido no ar",
+    "opcoes": [
+      "O poema expressa o vínculo indissolúvel do ser humano com a sua terra natal, simbolizando a identidade e a pertença.",
+      "O poema aborda a alienação do indivíduo na sociedade moderna, distante de suas raízes.",
+      "O poema questiona a ideia de pátria, sugerindo que a verdadeira liberdade está na ausência de vínculos territoriais."
+    ],
+    "respostaCorreta": 0,
+    "autor": "Miguel Torga",
+    "ano": null,
+    "respostaDescricao": "A interpretação correta é que o poema enfatiza a importância da terra natal como componente central da identidade e existência humana."
+  },
+  {
+    "id": "agostinho_003",
+    "poema": "Queria que os portugueses\n\tAmassem mais a sua terra\n\tE que a sua alma fosse\n\tMais do que um pedaço de guerra",
+    "opcoes": [
+      "O poema critica o nacionalismo exacerbado e defende uma conexão mais profunda e pacífica com a pátria.",
+      "O poema lamenta a falta de amor à pátria, sugerindo que os portugueses são indiferentes à sua terra.",
+      "O poema propõe uma revolução cultural, onde a arte e a espiritualidade substituem os conflitos bélicos."
+    ],
+    "respostaCorreta": 0,
+    "autor": "Agostinho da Silva",
+    "ano": null,
+    "respostaDescricao": "A interpretação correta é que o poema sugere que o amor à terra deve ser profundo e espiritual, não apenas militar ou belicoso."
+  }
+]

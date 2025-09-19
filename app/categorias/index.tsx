@@ -1,91 +1,171 @@
-// src/screens/Category.tsx
-import { Ionicons } from '@expo/vector-icons';
-import { useNavigation } from '@react-navigation/native';
+import { Stack, useRouter } from 'expo-router';
 import React from 'react';
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-// Definindo tipos das categorias
-type Category = {
-  id: string;
-  title: string;
-  available: boolean;
-  targetScreen: string;
-};
-
-const categories: Category[] = [
-  { id: '1', title: 'Poetas', available: true, targetScreen: 'QMain' },
-  { id: '2', title: 'Bíblia', available: true, targetScreen: 'QBibl' },
-  { id: '3', title: 'Internacional', available: false, targetScreen: '' },
-];
-
-export default function CategoryScreen() {
-  const navigation = useNavigation();
-
-  const handlePress = (category: Category) => {
-    if (category.available) {
-      navigation.navigate(category.targetScreen as never);
-    } else {
-      alert('Categoria não disponível ainda!');
-    }
-  };
-
-  const renderItem = ({ item }: { item: Category }) => (
-    <TouchableOpacity
-      style={[styles.categoryItem, !item.available && styles.categoryItemDisabled]}
-      onPress={() => handlePress(item)}
-      disabled={!item.available}
-    >
-      <Text style={styles.categoryText}>{item.title}</Text>
-      {!item.available && <Ionicons name="lock-closed-outline" size={20} color="#ccc" />}
-    </TouchableOpacity>
-  );
+export default function Categorias() {
+  const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Escolha uma categoria</Text>
-      <FlatList
-        data={categories}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        contentContainerStyle={styles.listContainer}
+    <>
+      {/* Configuração do header */}
+      <Stack.Screen
+        options={{
+            title: 'Voltar', // altera o texto
+    headerStyle: { backgroundColor: '#1565C0' },
+    headerTintColor: '#fff',
+        }}
       />
-    </View>
+ {/* Conteúdo da tela */}
+      <ScrollView contentContainerStyle={styles.container}>
+        
+
+        <View style={styles.backgroundContainer}>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topLeft]} resizeMode="cover"/>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topCenter]} resizeMode="cover"/>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTileSmall, styles.topRight]} resizeMode="cover"/>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomLeft]} resizeMode="cover"/>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomCenter]} resizeMode="cover"/>
+          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomRight]} resizeMode="cover"/>
+        </View>
+
+ <View style={styles.mainContent}>
+                {/* Logo and App Name */}
+                <View style={styles.logoContainer}>
+                  <Image source={require('../../assets/images/logo.png')} style={styles.logoIcon} resizeMode="contain"/>
+                  <Text style={styles.appTitle}></Text>
+                </View>
+        </View>
+
+<Text style={styles.title}>Escolha uma categoria</Text>
+
+     
+
+       
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => router.push('/categorias/poetas')}
+        >
+          <Text style={styles.buttonText}>Poetas</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => router.push('/categorias/biblia')}
+        >
+          <Text style={styles.buttonText}>Mitologia</Text>
+        </TouchableOpacity>
+      </ScrollView>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  
+  title: {
+    fontSize: 24,
+    marginBottom: 20,
+    fontWeight: '500',
+  },
+  button: {
+    padding: 15,
+    width: '80%',
+    backgroundColor: '#1565C0',
+    borderRadius: 8,
+    marginBottom: 15,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '500',
+  },
   container: {
     flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: 40,
+    padding: 20,
+    alignItems: 'center',
     backgroundColor: '#ffffff',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: '600',
-    color: '#1565C0',
-    marginBottom: 30,
-    textAlign: 'center',
+  backgroundContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 0,
   },
-  listContainer: {
-    paddingBottom: 20,
-  },
-  categoryItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#E3F2FD',
-    paddingVertical: 18,
-    paddingHorizontal: 20,
+  azulejoTile: {
+    position: 'absolute',
+    opacity: 0.08,
     borderRadius: 12,
-    marginBottom: 15,
   },
-  categoryItemDisabled: {
-    backgroundColor: '#f0f0f0',
+  azulejoTileSmall: {
+    position: 'absolute',
+    opacity: 0.08,
+    borderRadius: 8,
   },
-  categoryText: {
-    fontSize: 20,
-    fontWeight: '500',
+  topLeft: {
+    width: 120,
+    height: 120,
+    top: 80,
+    left: -30,
+    transform: [{ rotate: '15deg' }],
+  },
+  topCenter: {
+    width: 80,
+    height: 80,
+    top: 20,
+    right: 100,
+    transform: [{ rotate: '-10deg' }],
+  },
+  topRight: {
+    width: 50,
+    height: 50,
+    top: 100,
+    right: 20,
+    transform: [{ rotate: '25deg' }],
+  },
+  bottomLeft: {
+    width: 100,
+    height: 100,
+    bottom: 200,
+    left: -20,
+    transform: [{ rotate: '-15deg' }],
+  },
+  bottomCenter: {
+    width: 90,
+    height: 90,
+    bottom: 120,
+    left: '45%',
+    transform: [{ rotate: '20deg' }],
+  },
+  bottomRight: {
+    width: 110,
+    height: 80,
+    bottom: 180,
+    right: -25,
+    transform: [{ rotate: '-20deg' }],
+  },
+  mainContent: {
+    flex: 1,
+    paddingHorizontal: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 1,
+  },
+  logoContainer: {
+    alignItems: 'center',
+    marginBottom: 60,
+  },
+  logoIcon: {
+    width: 140,
+    height: 95,
+    marginBottom: 20,
+  },
+  appTitle: {
+    fontSize: 42,
+    fontWeight: '300',
     color: '#1565C0',
+    letterSpacing: 2,
   },
 });

@@ -7,6 +7,7 @@ export interface Category {
   name: string;
   description: string;
   photo_path: string;
+  tags: string;
 }
 
 export interface Content {
@@ -19,6 +20,14 @@ export interface Content {
   option1?: string;
   option2?: string;
   option3?: string;
+}
+export interface HistoricoItem {
+  id: string;
+  leaderboard_name: string;
+  pergunta_id: string;
+  resposta_escolhida: string;
+  status: string;
+  timestamp: any;
 }
 
 class DatabaseService {
@@ -68,6 +77,12 @@ class DatabaseService {
       console.error('Erro ao adicionar pergunta:', error);
       throw error;
     }
+  }
+
+   async getHistorico(): Promise<HistoricoItem[]> {
+    const q = query(collection(db, 'History'), orderBy('timestamp', 'desc'));
+    const snapshot = await getDocs(q);
+    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as HistoricoItem));
   }
 }
 

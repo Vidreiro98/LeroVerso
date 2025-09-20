@@ -4,14 +4,23 @@ import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  FlatList,
   Image,
-  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View
 } from 'react-native';
 import { Category, dbService } from '../../services/database';
+
+// 🔹 Mapeamento de imagens locais
+const imageMap: Record<string, any> = {
+  'pt1.png': require('../../assets/images/pt1.png'),
+  'eng1.png': require('../../assets/images/eng1.png'),
+  'eng2.png': require('../../assets/images/eng2.png'),
+  'eng3.png': require('../../assets/images/eng3.png'),
+  // adicione outras imagens que tiver
+};
 
 export default function Categorias() {
   const router = useRouter();
@@ -36,7 +45,6 @@ export default function Categorias() {
   };
 
   const handleCategoryPress = (category: Category) => {
-    // Navegar para a tela de quiz passando o ID da categoria
     router.push({
       pathname: '/categorias/quiz',
       params: { 
@@ -56,127 +64,110 @@ export default function Categorias() {
   }
 
   return (
-    <>
+    <View style={styles.container}>
+      {/* Background de azulejos */}
+      <View style={styles.backgroundContainer}>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topLeft]} resizeMode="cover"/>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topCenter]} resizeMode="cover"/>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTileSmall, styles.topRightSmall]} resizeMode="cover"/>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomLeft]} resizeMode="cover"/>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomCenter]} resizeMode="cover"/>
+        <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomRight]} resizeMode="cover"/>
+      </View>
+
       <Stack.Screen
         options={{
-          title: 'Voltar',
+          title: 'Categorias',
           headerStyle: { backgroundColor: '#1565C0' },
           headerTintColor: '#fff',
         }}
       />
-      
-      <ScrollView contentContainerStyle={styles.container}>
-        <View style={styles.backgroundContainer}>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topLeft]} resizeMode="cover"/>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.topCenter]} resizeMode="cover"/>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTileSmall, styles.topRight]} resizeMode="cover"/>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomLeft]} resizeMode="cover"/>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomCenter]} resizeMode="cover"/>
-          <Image source={require('../../assets/images/azuleijo.png')} style={[styles.azulejoTile, styles.bottomRight]} resizeMode="cover"/>
-        </View>
 
-        <View style={styles.mainContent}>
-          <View style={styles.logoContainer}>
-            <Image source={require('../../assets/images/logo.png')} style={styles.logoIcon} resizeMode="contain"/>
-            <Text style={styles.appTitle}></Text>
-          </View>
-        </View>
-
-        <Text style={styles.title}>Escolha uma categoria</Text>
-
-        {categories.map((category) => (
-          <TouchableOpacity
-            key={category.id}
-            style={styles.button}
-            onPress={() => handleCategoryPress(category)}
-          >
-            <View style={styles.buttonContent}>
-              {category.photo_path && (
-                <Image 
-                  source={{ uri: category.photo_path }} 
-                  style={styles.categoryImage}
-                  resizeMode="cover"
-                />
-              )}
-              <View style={styles.textContainer}>
-                <Text style={styles.buttonText}>{category.name}</Text>
-                {category.description && (
-                  <Text style={styles.descriptionText}>{category.description}</Text>
-                )}
+      <FlatList
+        data={categories}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.listContainer}
+        style={{ position: 'relative', zIndex: 1 }}
+        renderItem={({ item }) => (
+          <TouchableOpacity style={styles.card} onPress={() => handleCategoryPress(item)}>
+            {/* Imagem à esquerda */}
+            {item.photo_path && imageMap[item.photo_path] ? (
+              <Image source={imageMap[item.photo_path]} style={styles.image} resizeMode="cover" />
+            ) : (
+              <View style={[styles.image, { backgroundColor: '#ccc', justifyContent: 'center', alignItems: 'center' }]}>
+                <Text style={{ color: '#666' }}>Sem imagem</Text>
               </View>
+            )}
+
+            <View style={styles.textContainer}>
+              <Text style={styles.title}>{item.name}</Text>
+              {item.tag ? (
+                <Text style={styles.tag}>{item.tag}</Text>
+              ) : null}
             </View>
           </TouchableOpacity>
-        ))}
-
-        {categories.length === 0 && (
-          <Text style={styles.emptyText}>Nenhuma categoria encontrada</Text>
         )}
-      </ScrollView>
-    </>
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>Nenhuma categoria encontrada</Text>
+        }
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexGrow: 1,
+    flex: 1,
+    position: 'relative',
+     backgroundColor: '#ffffff', // branco igual ao index.tsx
+  },
+  listContainer: {
     padding: 20,
-    alignItems: 'center',
-    backgroundColor: '#ffffff',
+    paddingTop: 30,
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: '#fff',
   },
   loadingText: {
     marginTop: 10,
     fontSize: 16,
     color: '#666',
   },
-  title: {
-    fontSize: 24,
-    marginBottom: 20,
-    fontWeight: '500',
-    zIndex: 1,
-  },
-  button: {
-    width: '90%',
-    backgroundColor: '#1565C0',
+  card: {
+    flexDirection: 'row',
+    backgroundColor: '#ffff',
     borderRadius: 12,
     marginBottom: 15,
+    overflow: 'hidden',
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 4,
+    elevation: 3,
   },
-  buttonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 15,
-  },
-  categoryImage: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    marginRight: 15,
+  image: {
+    width: 100,
+    height: 100,
+    borderTopLeftRadius: 12,
+    borderBottomLeftRadius: 12,
   },
   textContainer: {
     flex: 1,
+    padding: 15,
+    justifyContent: 'center',
   },
-  buttonText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: '600',
+  title: {
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: 6,
+    color: '#1565C0',
   },
-  descriptionText: {
-    color: 'rgba(255, 255, 255, 0.8)',
+  tag: {
     fontSize: 14,
-    marginTop: 2,
+    color: '#555',
   },
   emptyText: {
     fontSize: 16,
@@ -216,7 +207,7 @@ const styles = StyleSheet.create({
     right: 100,
     transform: [{ rotate: '-10deg' }],
   },
-  topRight: {
+  topRightSmall: {
     width: 50,
     height: 50,
     top: 100,
@@ -243,26 +234,5 @@ const styles = StyleSheet.create({
     bottom: 180,
     right: -25,
     transform: [{ rotate: '-20deg' }],
-  },
-  mainContent: {
-    paddingHorizontal: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  logoContainer: {
-    alignItems: 'center',
-    marginBottom: 40,
-  },
-  logoIcon: {
-    width: 100,
-    height: 70,
-    marginBottom: 10,
-  },
-  appTitle: {
-    fontSize: 42,
-    fontWeight: '300',
-    color: '#1565C0',
-    letterSpacing: 2,
   },
 });
